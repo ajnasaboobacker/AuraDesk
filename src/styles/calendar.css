@@ -1,0 +1,129 @@
+.calendar-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 160px);
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-4) var(--spacing-8);
+  border-bottom: 2px solid var(--color-surface-container-low); /* subtle demarcation for header */
+}
+
+.calendar-body {
+  display: flex;
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  background-color: var(--color-surface); /* Main backdrop */
+}
+
+/* Time gutter */
+.time-gutter {
+  width: 80px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--spacing-16); /* space for staff header */
+  background-color: var(--color-surface-container-lowest);
+  z-index: 2;
+  position: sticky;
+  left: 0;
+}
+
+.time-slot-label {
+  height: 120px; /* 1 hour block = 120px */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: var(--spacing-2);
+  color: var(--color-on-surface-variant);
+}
+
+.staff-columns-container {
+  display: flex;
+  flex: 1;
+  min-width: max-content;
+}
+
+.staff-column {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  /* Instead of borders, we use a subtle right gradient or just spacing */
+  background-color: var(--color-surface-container-lowest);
+  margin-left: 2px;
+}
+
+.staff-header {
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-4);
+  position: sticky;
+  top: 0;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  z-index: 10;
+  margin-bottom: var(--spacing-4);
+}
+
+.staff-column-body {
+  position: relative;
+  height: calc(120px * 10); /* 10 hours */
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 118px,
+    var(--color-surface-container-low) 118px,
+    var(--color-surface-container-low) 120px
+  );
+  /* The subtle horizontal lines act as guides without creating a rigid grid */
+}
+
+.booking-card {
+  position: absolute;
+  left: var(--spacing-2);
+  right: var(--spacing-2);
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3);
+  box-shadow: var(--shadow-ambient);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1-5);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.booking-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 16px 40px rgba(27, 28, 27, 0.08);
+}
+
+.booking-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.booking-status-confirmed::before {
+  background-color: var(--color-primary);
+}
+
+.booking-status-pending::before {
+  background-color: var(--color-secondary);
+}
